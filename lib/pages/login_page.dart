@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:login_page/components/my_button.dart';
 import 'package:login_page/components/my_textfield.dart';
+import 'package:login_page/components/square_title.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -12,6 +14,9 @@ class _LoginPageState extends State<LoginPage> {
   // controladores dos campos
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();
+
+  // sign user in method
+  void signUserIn() {}
 
   @override
   void dispose() {
@@ -35,7 +40,7 @@ class _LoginPageState extends State<LoginPage> {
 
               const SizedBox(height: 50),
 
-              // bem vindo de volta, sentimos sua falta!
+              // bem vindo de volta
               Text(
                 'Bem vindo de volta, sentimos sua falta!',
                 style: TextStyle(
@@ -46,7 +51,7 @@ class _LoginPageState extends State<LoginPage> {
 
               const SizedBox(height: 25),
 
-              // usuario textfield
+              // usuario
               MyTextfield(
                 controller: usernameController,
                 hintText: 'Nome de usuário',
@@ -55,7 +60,7 @@ class _LoginPageState extends State<LoginPage> {
 
               const SizedBox(height: 10),
 
-              // senha textfield
+              // senha
               MyTextfield(
                 controller: passwordController,
                 hintText: 'Senha',
@@ -64,16 +69,16 @@ class _LoginPageState extends State<LoginPage> {
 
               const SizedBox(height: 10),
 
-              // esqueceu a senha ?
+              // esqueceu a senha?
               Padding(
-                padding: EdgeInsets.symmetric(
+                padding: const EdgeInsets.symmetric(
                   horizontal: 25.0,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Text(
-                      'Esqueceu a senha ?',
+                      'Esqueceu a senha?',
                       style: TextStyle(
                         color: Colors.grey[600],
                       ),
@@ -81,13 +86,83 @@ class _LoginPageState extends State<LoginPage> {
                   ],
                 ),
               ),
-              // click no botão
+
               const SizedBox(height: 25),
-              // ou continue com
 
-              // google + apple aperte nos botões
+              // botão
+              MyButton(onTap: signUserIn),
 
-              // nao tem conta ? Crie uma agora !
+              const SizedBox(height: 25),
+
+              // divisor
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 25.0,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Divider(
+                        thickness: 0.5,
+                        color: Colors.grey[400],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      'Continue com',
+                      style: TextStyle(
+                        color: Colors.grey[700],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Divider(
+                        thickness: 0.5,
+                        color: Colors.grey[400],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 50),
+
+              // google + apple
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  SquareTitle(
+                    imagePath: 'lib/images/google.png',
+                  ),
+                  SizedBox(width: 10),
+                  SquareTitle(
+                    imagePath: 'lib/images/apple.png',
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 50),
+
+              // registrar
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Não tem conta?',
+                    style: TextStyle(
+                      color: Colors.grey[700],
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    'Registre agora!',
+                    style: TextStyle(
+                      color: Colors.blue[200],
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
