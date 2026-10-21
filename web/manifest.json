@@ -1,11 +1,11 @@
 {
-    "name": "login_page",
-    "short_name": "login_page",
+    "name": "Tela de Login",
+    "short_name": "Login",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Tela de login em Flutter (projeto de estudo).",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
